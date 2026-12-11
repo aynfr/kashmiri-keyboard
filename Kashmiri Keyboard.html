@@ -1,0 +1,302 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ks-Arab" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashmiri Keyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1d2327; --muted:#6b7378; --line:#dcd8cd;
+  --key:#fbfaf7; --key-edge:#cfcabd; --accent:#0f6b5c; --accent-ink:#fff; --mark:#fff4d6; --hot:#d9efe9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14181a; --panel:#1c2225; --ink:#e8ece9; --muted:#97a19e; --line:#2f3a3d;
+    --key:#263034; --key-edge:#1a2124; --accent:#3fb59f; --accent-ink:#06201b; --mark:#3a3420; --hot:#1f4a42;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14181a; --panel:#1c2225; --ink:#e8ece9; --muted:#97a19e; --line:#2f3a3d;
+  --key:#263034; --key-edge:#1a2124; --accent:#3fb59f; --accent-ink:#06201b; --mark:#3a3420; --hot:#1f4a42;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:1.35rem;margin:0 0 2px}
+header p{margin:0;color:var(--muted);font-size:.9rem}
+.ar{font-family:"Scheherazade New",serif}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+textarea{width:100%;min-height:130px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);
+  font-family:"Scheherazade New",serif;font-size:2rem;line-height:1.7;padding:10px 14px;direction:rtl;text-align:right}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button,.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--key);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.spacer{flex:1}
+.status{color:var(--muted);font-size:.8rem}
+/* keyboard */
+.kb{display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.row{display:flex;gap:6px;justify-content:center}
+.k{position:relative;flex:1 1 0;min-width:0;height:62px;border-radius:9px;border:1px solid var(--key-edge);background:var(--key);
+  box-shadow:0 2px 0 var(--key-edge);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);padding:0}
+.k:active,.k.down{transform:translateY(2px);box-shadow:none;background:var(--hot)}
+.k .c{font-family:"Scheherazade New",serif;font-size:1.9rem;line-height:1}
+.k .c.m{background:var(--mark);border-radius:6px;padding:0 5px}
+.k .h{position:absolute;left:5px;bottom:3px;font-size:.62rem;color:var(--muted);text-transform:uppercase}
+.k .o{position:absolute;right:5px;top:3px;font-family:"Scheherazade New",serif;font-size:.95rem;color:var(--muted);opacity:.85}
+.k.fn{flex:1.6;font-size:.8rem;color:var(--muted)}
+.k.fn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.k.space{flex:6}
+.k.wide{flex:2}
+/* chart */
+h2{font-size:1rem;margin:0 0 8px}
+.sec{margin-bottom:14px}
+.sec:last-child{margin-bottom:0}
+.sec small{color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.cell{border:1px solid var(--line);border-radius:9px;background:var(--key);text-align:center;padding:4px 2px 3px;cursor:pointer;color:var(--ink)}
+.cell:hover{border-color:var(--accent)}
+.cell .g{font-family:"Scheherazade New",serif;font-size:1.8rem;line-height:1.35;display:block}
+.cell .u{font-size:.62rem;color:var(--muted);display:block;font-variant-numeric:tabular-nums}
+.cell.new{background:var(--mark)}
+.note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+@media (max-width:640px){
+  .k{height:46px;border-radius:7px}
+  .k .c{font-size:1.4rem}
+  .k .h,.k .o{display:none}
+  .row{gap:3px}.kb{gap:3px}
+  textarea{font-size:1.6rem}
+  .k.fn{font-size:.65rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Kashmiri Keyboard <span class="ar">· کٲشُر</span></h1>
+      <p>Arabic script (ks-Arab), based on the Unicode CLDR exemplar set. Click keys, or type on your physical keyboard.</p>
+    </div>
+    <button id="theme" title="Toggle light/dark">Theme</button>
+  </header>
+
+  <div class="panel">
+    <textarea id="out" class="ar" dir="rtl" lang="ks-Arab" placeholder="یتھ ٹایِپ کٔرو…" spellcheck="false" autofocus></textarea>
+    <div class="bar">
+      <button id="copy">Copy</button>
+      <button id="clear">Clear</button>
+      <button id="digits" title="Digit style for number keys">Digits: 0–9</button>
+      <button id="phys" class="on" title="Map physical keys to Kashmiri layout">Physical keys: on</button>
+      <span class="spacer"></span>
+      <span class="status" id="status">Ready</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="kb" id="kb" aria-label="Kashmiri on-screen keyboard"></div>
+    <p class="note">Yellow keys are combining marks (shown on a dotted circle). Hold <b>Shift</b> (or tap Shift / Caps) for the second layer, which holds the extra letters and all vowel marks. Digits can be switched between 0–9 and ۰–۹.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Character chart <small>— click any character to insert it</small></h2>
+    <div id="chart"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const out = $('out'), status = $('status');
+
+/* ---------- Character repertoire (CLDR ks, with requested changes) ---------- */
+// Removed: U+0626, U+0624, U+06C6.   Added: U+065A, U+065B.
+const LETTERS = [0x0621,0x0622,0x0623,0x0672,0x0627,0x0628,0x067E,0x062A,0x062B,0x0679,0x062C,0x0686,0x062D,0x062E,
+  0x062F,0x0630,0x0688,0x0631,0x0632,0x0691,0x0698,0x0633,0x0634,0x0635,0x0636,0x0637,0x0638,0x0639,0x063A,0x0641,
+  0x0642,0x06A9,0x06AF,0x0644,0x0645,0x0646,0x06BA,0x06BE,0x06C1,0x0648,0x06C4,0x06CC,0x0620,0x06D2];
+const MARKS = [0x064E,0x064F,0x0650,0x0654,0x0655,0x065F,0x0656,0x0657,0x065A,0x065B];
+const NEW_MARKS = new Set([0x065A,0x065B]);
+const DIGITS_W = '0123456789'.split('');
+const DIGITS_X = '۰۱۲۳۴۵۶۷۸۹'.split('');
+const PUNCT = ['-','‐','‑','–','—',',','؛','.','…','؟',':','!','?','\'','‘','’','"','“','”','(',')','[',']','§','@','*','/','&','#','†','‡','′','″','٫','٬','%','‰','+'];
+const S = cp => typeof cp === 'number' ? String.fromCodePoint(cp) : cp;
+const isMark = ch => /\p{M}/u.test(ch);
+const hex = ch => 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
+
+/* ---------- Layout (physical key codes -> [base, shift]) ---------- */
+const ROWS = [
+ ['Backquote','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal'],
+ ['KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight'],
+ ['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote'],
+ ['KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','Comma','Period','Slash']
+];
+const LATIN = {Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'};
+const U = c => String.fromCodePoint(c);
+const MAP = {
+  Backquote:['٫','٬'],
+  Digit1:['1','!'],Digit2:['2','@'],Digit3:['3','#'],Digit4:['4','§'],Digit5:['5','%'],
+  Digit6:['6','‰'],Digit7:['7','&'],Digit8:['8','*'],Digit9:['9','('],Digit0:['0',')'],
+  Minus:['-','–'],Equal:['+','—'],
+  KeyQ:[U(0x0642),U(0x0679)], KeyW:[U(0x0648),U(0x0688)], KeyE:[U(0x0639),U(0x063A)], KeyR:[U(0x0631),U(0x0691)],
+  KeyT:[U(0x062A),U(0x062B)], KeyY:[U(0x06CC),U(0x06BA)], KeyU:[U(0x0620),U(0x0672)], KeyI:[U(0x06D2),U(0x0622)],
+  KeyO:[U(0x06C1),U(0x0623)], KeyP:[U(0x067E),U(0x0630)], BracketLeft:[U(0x0686),U(0x0635)], BracketRight:[U(0x0698),U(0x0636)],
+  KeyA:[U(0x0627),U(0x0637)], KeyS:[U(0x0633),U(0x0638)], KeyD:[U(0x062F),U(0x064E)], KeyF:[U(0x0641),U(0x064F)],
+  KeyG:[U(0x06AF),U(0x0650)], KeyH:[U(0x06BE),U(0x0654)], KeyJ:[U(0x062C),U(0x0655)], KeyK:[U(0x06A9),U(0x065F)],
+  KeyL:[U(0x0644),U(0x0656)], Semicolon:[U(0x0621),U(0x0657)], Quote:[U(0x06C4),'"'],
+  KeyZ:[U(0x0632),U(0x065A)], KeyX:[U(0x0634),U(0x065B)], KeyC:[U(0x062E),'“'], KeyV:[U(0x062D),'”'],
+  KeyB:[U(0x0628),'‘'], KeyN:[U(0x0646),'’'], KeyM:[U(0x0645),"'"],
+  Comma:[',','؛'], Period:['.','…'], Slash:['؟','/']
+};
+
+let shift = false, caps = false, digitStyle = 'W', physOn = true;
+const keyEls = {};
+
+function glyph(code, layer){
+  let g = MAP[code][layer];
+  if (/^[0-9]$/.test(g) && digitStyle === 'X') g = DIGITS_X[+g];
+  return g;
+}
+function layerNow(){ return (shift !== caps) ? 1 : 0; }
+
+function show(ch){ return isMark(ch) ? '◌' + ch : ch; }
+
+function buildKeyboard(){
+  const kb = $('kb'); kb.textContent = '';
+  const mk = (cls, label, onTap) => {
+    const b = document.createElement('button'); b.type='button'; b.className = 'k ' + cls; b.textContent = label;
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', onTap); return b;
+  };
+  ROWS.forEach((r, ri) => {
+    const row = document.createElement('div'); row.className = 'row';
+    if (ri === 3) row.appendChild(mk('fn'+(shift?' on':''), '⇧ Shift', () => { shift = !shift; refresh(); }));
+    if (ri === 2) row.appendChild(mk('fn'+(caps?' on':''), 'Caps', () => { caps = !caps; refresh(); }));
+    r.forEach(code => {
+      const b = document.createElement('button'); b.type='button'; b.className='k';
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', () => { insert(glyph(code, layerNow())); if (shift) { shift = false; refresh(); } });
+      const c = document.createElement('span'); c.className='c';
+      const h = document.createElement('span'); h.className='h'; h.textContent = (LATIN[code] || code.replace(/^Key|^Digit/,''));
+      const o = document.createElement('span'); o.className='o';
+      b.append(c,h,o); keyEls[code] = {b,c,o}; row.appendChild(b);
+    });
+    if (ri === 0) row.appendChild(mk('fn wide', '⌫', backspace));
+    if (ri === 2) row.appendChild(mk('fn wide', '↵', () => insert('\n')));
+    kb.appendChild(row);
+  });
+  const last = document.createElement('div'); last.className='row';
+  last.appendChild(mk('fn', 'ZWNJ', () => insert('‌')));
+  last.appendChild(mk('space', 'Space', () => insert(' ')));
+  last.appendChild(mk('fn', 'RLM', () => insert('‏')));
+  kb.appendChild(last);
+  refresh();
+}
+function refresh(){
+  const L = layerNow();
+  for (const code in keyEls){
+    const {c,o} = keyEls[code];
+    const g = glyph(code, L), alt = glyph(code, 1-L);
+    c.textContent = show(g); c.classList.toggle('m', isMark(g));
+    o.textContent = show(alt);
+  }
+  // fn key states
+  document.querySelectorAll('.k.fn').forEach(el => {
+    if (el.textContent.includes('Shift')) el.classList.toggle('on', shift);
+    if (el.textContent === 'Caps') el.classList.toggle('on', caps);
+  });
+}
+
+/* ---------- Text insertion ---------- */
+function insert(str){
+  const s = out.selectionStart, e = out.selectionEnd, v = out.value;
+  out.value = v.slice(0,s) + str + v.slice(e);
+  const p = s + str.length; out.setSelectionRange(p,p);
+  out.focus(); report(str);
+}
+function backspace(){
+  const s = out.selectionStart, e = out.selectionEnd, v = out.value;
+  if (s !== e){ out.value = v.slice(0,s) + v.slice(e); out.setSelectionRange(s,s); }
+  else if (s > 0){
+    const cut = [...v.slice(0,s)].pop().length;
+    out.value = v.slice(0,s-cut) + v.slice(s); out.setSelectionRange(s-cut,s-cut);
+  }
+  out.focus();
+}
+function report(str){
+  const ch = [...str][0]; if (!ch || ch === '\n') return;
+  status.textContent = (ch.trim() ? ch : 'space') + '  ' + hex(ch);
+}
+
+/* ---------- Physical keyboard ---------- */
+document.addEventListener('keydown', e => {
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight'){ if (physOn){ shift = true; refresh(); } return; }
+  if (!physOn || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.activeElement !== out && document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+  if (e.code === 'CapsLock'){ return; }
+  const m = MAP[e.code]; if (!m) return;
+  e.preventDefault();
+  const L = (e.shiftKey !== caps) ? 1 : 0;
+  insert(glyph(e.code, L));
+  const el = keyEls[e.code]; if (el) el.b.classList.add('down');
+});
+document.addEventListener('keyup', e => {
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight'){ shift = false; refresh(); }
+  const el = keyEls[e.code]; if (el) el.b.classList.remove('down');
+});
+
+/* ---------- Chart ---------- */
+function chartSection(title, note, items, extraClass){
+  const sec = document.createElement('div'); sec.className = 'sec';
+  const h = document.createElement('h2'); h.innerHTML = title + ' <small>' + note + '</small>'; sec.appendChild(h);
+  const g = document.createElement('div'); g.className = 'grid';
+  items.forEach(it => {
+    const ch = S(it);
+    const b = document.createElement('button'); b.type='button'; b.className = 'cell' + (typeof it === 'number' && NEW_MARKS.has(it) ? ' new' : '');
+    b.title = hex(ch);
+    const gl = document.createElement('span'); gl.className = 'g'; gl.textContent = show(ch);
+    const u = document.createElement('span'); u.className = 'u'; u.textContent = hex(ch);
+    b.append(gl,u);
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', () => insert(ch));
+    g.appendChild(b);
+  });
+  sec.appendChild(g); return sec;
+}
+function buildChart(){
+  const c = $('chart'); c.textContent = '';
+  c.appendChild(chartSection('Letters', '(' + LETTERS.length + ')', LETTERS));
+  c.appendChild(chartSection('Vowel &amp; diacritic marks', '(' + MARKS.length + ') — highlighted: U+065A, U+065B added', MARKS));
+  c.appendChild(chartSection('Digits', '— Western and Extended Arabic-Indic', DIGITS_W.concat(DIGITS_X)));
+  c.appendChild(chartSection('Punctuation &amp; symbols', '', PUNCT));
+  const n = document.createElement('p'); n.className = 'note';
+  n.innerHTML = 'Removed from the CLDR set: U+0626 ئ, U+0624 ؤ, U+06C6 ۆ. Also added for convenience (not in the CLDR exemplar sets): ؛ U+061B, ؟ U+061F, ZWNJ U+200C.';
+  c.appendChild(n);
+}
+
+/* ---------- Controls ---------- */
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(out.value); status.textContent = 'Copied'; }
+  catch(_){ out.select(); document.execCommand && document.execCommand('copy'); status.textContent = 'Copied'; }
+};
+$('clear').onclick = () => { out.value=''; out.focus(); status.textContent = 'Cleared'; };
+$('digits').onclick = e => { digitStyle = digitStyle === 'W' ? 'X' : 'W'; e.target.textContent = 'Digits: ' + (digitStyle==='W' ? '0–9' : '۰–۹'); refresh(); };
+$('phys').onclick = e => { physOn = !physOn; e.target.classList.toggle('on', physOn); e.target.textContent = 'Physical keys: ' + (physOn ? 'on' : 'off'); };
+$('theme').onclick = () => {
+  const r = document.documentElement, cur = r.getAttribute('data-theme');
+  const dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.setAttribute('data-theme', dark ? 'light' : 'dark');
+};
+
+buildKeyboard(); buildChart();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
